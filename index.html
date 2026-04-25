@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Print Ready Cleaner — Estampado Profesional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F0EAD6;
+  --cream2:#E8E0C8;
+  --celeste:#5B9FD4;
+  --celeste-dark:#3A7DB8;
+  --navy:#142038;
+  --navy2:#1E2F4D;
+  --gold:#C8932A;
+  --gold2:#A07020;
+  --gray:#8A8A9A;
+  --border:rgba(20,32,56,0.12);
+  --white:#FFFFFF;
+  --process-bg:rgba(255,255,255,0.5);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Barlow Condensed',sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+  min-height:100vh;
+  position:relative;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4t5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39ra2uRkZGZmZlpaWmXl5dvb29xcXGTk5NnZ2c8TV1mAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAvEOwtAAAAPUlEQVR42u3BMQEAAADCoPVP7WsIoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAMBxAABHgAAAABJRU5ErkJggg==");
+  opacity:0.025;pointer-events:none;z-index:9999;
+}
+
+/* AD BANNERS */
+.ad-banner{
+  width:100%;height:56px;
+  background:rgba(20,32,56,0.05);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);
+  gap:12px;
+}
+.ad-banner.bottom{border-top:1px solid var(--border);border-bottom:none;margin-top:auto;}
+.ad-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0.5;}
+
+/* HEADER */
+header{
+  padding:18px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--navy);
+  background:var(--cream);
+  position:sticky;top:0;z-index:100;
+}
+.logo{display:flex;align-items:center;gap:14px;}
+.logo-icon{
+  width:44px;height:44px;background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.logo-icon svg{color:var(--celeste);}
+.logo-text{}
+.logo-main{
+  font-family:'Bebas Neue',sans-serif;font-size:28px;
+  letter-spacing:4px;color:var(--navy);line-height:1;display:block;
+}
+.logo-sub{
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-weight:700;display:block;margin-top:1px;
+}
+.header-badge{
+  display:flex;align-items:center;gap:8px;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);
+}
+.badge-pill{
+  background:var(--navy);color:var(--celeste);
+  font-size:9px;letter-spacing:2px;padding:3px 8px;font-weight:700;
+  font-family:'Barlow Condensed',sans-serif;
+}
+
+/* LAYOUT */
+.app-wrapper{max-width:1280px;margin:0 auto;padding:32px 40px;display:grid;grid-template-columns:300px 1fr;gap:32px;min-height:calc(100vh - 112px - 56px);}
+
+/* LEFT CONTROLS */
+.controls{display:flex;flex-direction:column;gap:20px;}
+
+/* UPLOAD ZONE */
+.upload-zone{
+  border:2px dashed var(--navy);padding:36px 20px;text-align:center;
+  cursor:pointer;transition:all 0.25s;background:rgba(255,255,255,0.35);
+  position:relative;
+}
+.upload-zone:hover,.upload-zone.drag-over{
+  border-color:var(--celeste);border-style:solid;
+  background:rgba(91,159,212,0.07);
+}
+.upload-zone.has-image{border-style:solid;border-color:var(--gold);}
+#fileInput{display:none;}
+.upload-icon{font-size:40px;margin-bottom:10px;display:block;opacity:0.6;}
+.upload-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--navy);}
+.upload-sub{font-size:11px;letter-spacing:1px;color:var(--gray);margin-top:4px;font-weight:300;}
+.upload-thumb{
+  width:100%;height:100px;object-fit:contain;margin-bottom:10px;
+  display:none;
+}
+
+/* PANEL */
+.panel{background:rgba(255,255,255,0.45);border:1px solid var(--border);padding:18px;}
+.panel-title{
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;
+  color:var(--gold);margin-bottom:14px;border-bottom:1px solid var(--border);
+  padding-bottom:8px;text-transform:uppercase;
+}
+
+/* TOGGLES */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(0,0,0,0.04);}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-info{}
+.toggle-label{font-size:13px;letter-spacing:0.5px;font-weight:600;display:block;}
+.toggle-desc{font-size:10px;color:var(--gray);letter-spacing:0.3px;display:block;font-weight:300;}
+.toggle-sw{
+  width:42px;height:22px;background:#CBD0DA;border-radius:11px;
+  position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0;
+}
+.toggle-sw.on{background:var(--celeste);}
+.toggle-sw::after{
+  content:'';position:absolute;width:16px;height:16px;background:white;
+  border-radius:50%;top:3px;left:3px;transition:left 0.2s;
+  box-shadow:0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle-sw.on::after{left:23px;}
+
+/* SLIDER CONTROL */
+.slider-ctrl{margin-top:4px;}
+.slider-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.slider-name{font-size:12px;letter-spacing:1px;font-weight:600;text-transform:uppercase;}
+.slider-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--celeste);}
+input[type=range]{
+  -webkit-appearance:none;width:100%;height:4px;
+  background:linear-gradient(to right, var(--celeste) var(--pct,50%), #CBD0DA var(--pct,50%));
+  border-radius:2px;outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--navy);border:2px solid var(--celeste);cursor:pointer;
+}
+
+/* TOLERANCE */
+.tol-ctrl{margin-top:8px;}
+
+/* PROCESS BTN */
+.btn-process{
+  width:100%;padding:14px;font-family:'Bebas Neue',sans-serif;font-size:18px;
+  letter-spacing:4px;border:none;cursor:pointer;
+  background:var(--navy);color:var(--cream);transition:all 0.2s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  position:relative;overflow:hidden;
+}
+.btn-process:hover:not(:disabled){background:var(--celeste);}
+.btn-process:disabled{opacity:0.4;cursor:not-allowed;}
+.btn-process::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);
+  transform:translateX(-100%);transition:transform 0.5s;
+}
+.btn-process:hover::before{transform:translateX(100%);}
+
+/* DOWNLOAD BTNS */
+.download-row{display:flex;gap:8px;margin-top:4px;}
+.btn-dl{
+  flex:1;padding:11px 8px;font-family:'Bebas Neue',sans-serif;font-size:14px;
+  letter-spacing:2px;border:none;cursor:pointer;transition:all 0.15s;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-dl-png{background:var(--navy);color:var(--cream);}
+.btn-dl-png:hover{background:var(--celeste);}
+.btn-dl-svg{background:transparent;border:2px solid var(--navy);color:var(--navy);}
+.btn-dl-svg:hover{background:var(--navy);color:var(--cream);}
+.btn-dl:disabled{opacity:0.35;cursor:not-allowed;}
+
+/* PROGRESS */
+.progress-bar-wrap{height:3px;background:var(--border);display:none;margin-top:-1px;}
+.progress-bar{height:100%;background:var(--celeste);width:0%;transition:width 0.3s;}
+
+/* ===================== RIGHT PANEL ===================== */
+.preview-area{display:flex;flex-direction:column;gap:24px;}
+
+/* BEFORE/AFTER */
+.ba-header{display:flex;align-items:center;justify-content:space-between;}
+.ba-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--navy);}
+.ba-labels{display:flex;gap:20px;font-size:10px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;}
+.ba-labels span:first-child::before{content:'← ';color:var(--gold);}
+.ba-labels span:last-child::after{content:' →';color:var(--celeste);}
+
+.before-after{
+  position:relative;height:380px;
+  background:repeating-conic-gradient(#C8C0B0 0% 25%,#D8D0BA 0% 50%) 0 0/20px 20px;
+  border:1px solid var(--border);overflow:hidden;cursor:col-resize;
+  user-select:none;
+}
+.ba-canvas{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  object-fit:contain;image-rendering:auto;
+}
+#canvasAfter{clip-path:inset(0 50% 0 0);}
+.ba-divider{
+  position:absolute;top:0;bottom:0;left:50%;width:2px;
+  background:white;transform:translateX(-50%);z-index:10;pointer-events:none;
+  box-shadow:0 0 8px rgba(0,0,0,0.3);
+}
+.ba-handle{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:36px;height:36px;background:white;border-radius:50%;z-index:11;
+  pointer-events:none;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 12px rgba(0,0,0,0.25);color:var(--navy);font-size:16px;
+}
+.ba-empty{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;color:var(--gray);
+}
+.ba-empty-icon{font-size:56px;opacity:0.2;}
+.ba-empty-text{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:0.5;}
+
+/* SHIRT PREVIEWS */
+.shirts-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--navy);}
+.shirts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.shirt-card{
+  background:rgba(255,255,255,0.4);border:1px solid var(--border);
+  padding:16px;text-align:center;
+}
+.shirt-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:10px;display:block;}
+.shirt-canvas{width:100%;aspect-ratio:1;cursor:default;}
+
+/* STATUS */
+.status-bar{
+  padding:8px 12px;font-size:11px;letter-spacing:1px;
+  border-left:3px solid var(--celeste);background:rgba(91,159,212,0.08);
+  color:var(--navy);display:none;
+}
+.status-bar.err{border-color:var(--gold);background:rgba(200,147,42,0.08);}
+
+/* COLOR PALETTE DISPLAY */
+.palette-row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;}
+.palette-swatch{
+  width:28px;height:28px;border:1px solid var(--border);
+  position:relative;cursor:default;transition:transform 0.15s;
+}
+.palette-swatch:hover{transform:scale(1.2);z-index:1;}
+
+/* ORNAMENT */
+.ornament{
+  display:flex;align-items:center;gap:12px;margin-bottom:4px;
+}
+.ornament-line{flex:1;height:1px;background:var(--border);}
+.ornament-text{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+
+/* SOL DECO */
+.sol-deco{
+  position:fixed;bottom:-60px;right:-60px;width:200px;height:200px;
+  opacity:0.04;pointer-events:none;z-index:0;
+}
+
+/* LOADING OVERLAY */
+.processing-overlay{
+  position:absolute;inset:0;background:rgba(240,234,214,0.85);
+  display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;
+  z-index:50;
+}
+.processing-overlay.active{display:flex;}
+.proc-spinner{
+  width:40px;height:40px;border:3px solid var(--border);
+  border-top-color:var(--celeste);border-radius:50%;
+  animation:spin 0.8s linear infinite;
+}
+.proc-text{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;color:var(--navy);}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* RESPONSIVO */
+@media(max-width:900px){
+  .app-wrapper{grid-template-columns:1fr;padding:20px;}
+  header{padding:14px 20px;}
+  .ba-header{flex-direction:column;align-items:flex-start;gap:4px;}
+  .shirts-row{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- AD TOP -->
+<div class="ad-banner">
+  <div class="ad-dot"></div>
+  <span>Espacio publicitario — 728×90</span>
+  <div class="ad-dot"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <rect x="4" y="4" width="20" height="20" rx="1"/>
+        <path d="M4 10 Q14 6 24 10"/>
+        <path d="M9 4 L7 10"/>
+        <path d="M19 4 L21 10"/>
+        <circle cx="14" cy="17" r="4"/>
+        <line x1="14" y1="13" x2="14" y2="21"/>
+        <line x1="10" y1="17" x2="18" y2="17"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-main">Print Ready</span>
+      <span class="logo-sub">Limpiador de Diseños · Estampado Profesional</span>
+    </div>
+  </div>
+  <div class="header-badge">
+    <span class="badge-pill">DTF · SERIGRAFÍA</span>
+    <span>Todo en el navegador</span>
+  </div>
+</header>
+
+<div class="app-wrapper">
+
+  <!-- PANEL IZQUIERDO -->
+  <div class="controls">
+
+    <!-- UPLOAD -->
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp">
+      <img class="upload-thumb" id="uploadThumb" alt="">
+      <div id="uploadPrompt">
+        <span class="upload-icon">🖼</span>
+        <div class="upload-title">Subir Imagen</div>
+        <div class="upload-sub">PNG · JPG · WEBP · arrastrá o hacé click</div>
+      </div>
+    </div>
+
+    <!-- OPCIONES -->
+    <div class="panel">
+      <div class="panel-title">Opciones de Limpieza</div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">Modo Impresión</span>
+          <span class="toggle-desc">Fondo transparente + bordes limpios</span>
+        </div>
+        <div class="toggle-sw on" id="togglePrint" data-key="printMode"></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">Extra Limpio</span>
+          <span class="toggle-desc">Más suavizado, menos ruido</span>
+        </div>
+        <div class="toggle-sw" id="toggleClean" data-key="extraClean"></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">Efecto Vintage</span>
+          <span class="toggle-desc">Paleta desaturada, estética retro</span>
+        </div>
+        <div class="toggle-sw" id="toggleVintage" data-key="vintageFade"></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">Engrosado de Líneas</span>
+          <span class="toggle-desc">Mejora trazos delgados para DTF</span>
+        </div>
+        <div class="toggle-sw on" id="toggleThicken" data-key="thickenLines"></div>
+      </div>
+
+    </div>
+
+    <!-- COLORES -->
+    <div class="panel">
+      <div class="panel-title">Reducción de Colores</div>
+      <div class="slider-ctrl">
+        <div class="slider-header">
+          <span class="slider-name">Cantidad de Colores</span>
+          <span class="slider-val" id="colorCountVal">4</span>
+        </div>
+        <input type="range" id="colorCount" min="2" max="8" value="4" style="--pct:40%">
+      </div>
+      <div style="margin-top:12px;">
+        <div class="slider-name" style="font-size:11px;margin-bottom:6px;">Tolerancia Fondo</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="range" id="bgTolerance" min="5" max="80" value="30" style="--pct:35%;flex:1">
+          <span id="toleranceVal" style="font-family:'Bebas Neue';font-size:18px;color:var(--celeste);min-width:28px;text-align:right;">30</span>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <div class="slider-name" style="font-size:11px;margin-bottom:4px;">Paleta Detectada</div>
+        <div class="palette-row" id="paletteRow">
+          <span style="font-size:10px;color:var(--gray);letter-spacing:1px;">Procesar imagen para ver</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROCESAR -->
+    <button class="btn-process" id="btnProcess" disabled>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      PROCESAR IMAGEN
+    </button>
+    <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+
+    <!-- STATUS -->
+    <div class="status-bar" id="statusBar"></div>
+
+    <!-- DESCARGAS -->
+    <div class="ornament"><div class="ornament-line"></div><div class="ornament-text">Exportar</div><div class="ornament-line"></div></div>
+    <div class="download-row">
+      <button class="btn-dl btn-dl-png" id="btnDlPng" disabled>
+        ↓ PNG
+      </button>
+      <button class="btn-dl btn-dl-svg" id="btnDlSvg" disabled>
+        ↓ SVG
+      </button>
+    </div>
+
+  </div>
+
+  <!-- PANEL DERECHO -->
+  <div class="preview-area">
+
+    <!-- ANTES / DESPUÉS -->
+    <div>
+      <div class="ba-header" style="margin-bottom:10px;">
+        <span class="ba-title">Vista Previa</span>
+        <div class="ba-labels"><span>Antes</span><span>Después</span></div>
+      </div>
+      <div class="before-after" id="beforeAfter">
+        <canvas class="ba-canvas" id="canvasBefore"></canvas>
+        <canvas class="ba-canvas" id="canvasAfter"></canvas>
+        <div class="ba-divider" id="baDivider"></div>
+        <div class="ba-handle" id="baHandle">⇔</div>
+        <div class="ba-empty" id="baEmpty">
+          <div class="ba-empty-icon">👕</div>
+          <div class="ba-empty-text">Subí una imagen para comenzar</div>
+        </div>
+        <div class="processing-overlay" id="procOverlay">
+          <div class="proc-spinner"></div>
+          <div class="proc-text">Procesando...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREVIEW EN REMERAS -->
+    <div>
+      <div class="shirts-title" style="margin-bottom:12px;">Preview en Remera</div>
+      <div class="shirts-row">
+        <div class="shirt-card">
+          <span class="shirt-label">Blanca</span>
+          <canvas class="shirt-canvas" id="shirtWhite"></canvas>
+        </div>
+        <div class="shirt-card">
+          <span class="shirt-label">Negra</span>
+          <canvas class="shirt-canvas" id="shirtBlack"></canvas>
+        </div>
+        <div class="shirt-card">
+          <span class="shirt-label">Gris</span>
+          <canvas class="shirt-canvas" id="shirtGray"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AD BOTTOM -->
+<div class="ad-banner bottom">
+  <div class="ad-dot"></div>
+  <span>Espacio publicitario — 728×90</span>
+  <div class="ad-dot"></div>
+</div>
+
+<!-- SOL DE MAYO DECO -->
+<svg class="sol-deco" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="40" fill="#C8932A"/>
+  <g stroke="#C8932A" stroke-width="6">
+    <line x1="100" y1="20" x2="100" y2="50"/>
+    <line x1="100" y1="150" x2="100" y2="180"/>
+    <line x1="20" y1="100" x2="50" y2="100"/>
+    <line x1="150" y1="100" x2="180" y2="100"/>
+    <line x1="43" y1="43" x2="64" y2="64"/>
+    <line x1="136" y1="136" x2="157" y2="157"/>
+    <line x1="157" y1="43" x2="136" y2="64"/>
+    <line x1="64" y1="136" x2="43" y2="157"/>
+    <line x1="72" y1="30" x2="78" y2="58"/>
+    <line x1="122" y1="142" x2="128" y2="170"/>
+    <line x1="30" y1="72" x2="58" y2="78"/>
+    <line x1="142" y1="122" x2="170" y2="128"/>
+    <line x1="30" y1="128" x2="58" y2="122"/>
+    <line x1="142" y1="78" x2="170" y2="72"/>
+    <line x1="72" y1="170" x2="78" y2="142"/>
+    <line x1="122" y1="58" x2="128" y2="30"/>
+  </g>
+</svg>
+
+<canvas id="workCanvas" style="display:none;"></canvas>
+
+<script>
+// ============================================================
+//  PRINT READY CLEANER — Motor de Procesamiento
+// ============================================================
+
+const state = {
+  printMode: true,
+  extraClean: false,
+  vintageFade: false,
+  thickenLines: true,
+  colorCount: 4,
+  bgTolerance: 30,
+  originalImage: null,
+  processedImageData: null,
+  hasResult: false,
+};
+
+// --- DOM ---
+const uploadZone = document.getElementById('uploadZone');
+const fileInput  = document.getElementById('fileInput');
+const uploadThumb = document.getElementById('uploadThumb');
+const uploadPrompt = document.getElementById('uploadPrompt');
+const btnProcess = document.getElementById('btnProcess');
+const btnDlPng   = document.getElementById('btnDlPng');
+const btnDlSvg   = document.getElementById('btnDlSvg');
+const statusBar  = document.getElementById('statusBar');
+const paletteRow = document.getElementById('paletteRow');
+const procOverlay= document.getElementById('procOverlay');
+const progressWrap = document.getElementById('progressWrap');
+const progressBar  = document.getElementById('progressBar');
+const baEmpty    = document.getElementById('baEmpty');
+const baContainer= document.getElementById('beforeAfter');
+const baDivider  = document.getElementById('baDivider');
+const baHandle   = document.getElementById('baHandle');
+const canvasBefore = document.getElementById('canvasBefore');
+const canvasAfter  = document.getElementById('canvasAfter');
+const workCanvas   = document.getElementById('workCanvas');
+const ctxBefore  = canvasBefore.getContext('2d');
+const ctxAfter   = canvasAfter.getContext('2d');
+const ctxWork    = workCanvas.getContext('2d', {willReadFrequently: true});
+
+// Shirt canvases
+const shirtCanvases = {
+  white: document.getElementById('shirtWhite'),
+  black: document.getElementById('shirtBlack'),
+  gray:  document.getElementById('shirtGray'),
+};
+
+// ============================================================
+//  UPLOAD HANDLERS
+// ============================================================
+uploadZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', e => { if(e.target.files[0]) loadImage(e.target.files[0]); });
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadZone.classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if(f && f.type.startsWith('image/')) loadImage(f);
+});
+
+function loadImage(file) {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    state.originalImage = img;
+    uploadThumb.src = url;
+    uploadThumb.style.display = 'block';
+    uploadPrompt.style.display = 'none';
+    uploadZone.classList.add('has-image');
+    btnProcess.disabled = false;
+    baEmpty.style.display = 'none';
+
+    // Draw "before" canvas
+    const W = img.width, H = img.height;
+    const maxDim = 800;
+    const scale = Math.min(1, maxDim / Math.max(W, H));
+    const sw = Math.round(W * scale), sh = Math.round(H * scale);
+
+    canvasBefore.width = sw; canvasBefore.height = sh;
+    ctxBefore.drawImage(img, 0, 0, sw, sh);
+
+    canvasAfter.width = sw; canvasAfter.height = sh;
+    ctxAfter.clearRect(0, 0, sw, sh);
+
+    // Reset after clip
+    canvasAfter.style.clipPath = 'inset(0 50% 0 0)';
+    baDivider.style.left = '50%';
+    baHandle.style.left = '50%';
+
+    renderShirts(null);
+    setStatus('Imagen cargada. Presioná "Procesar Imagen".', false);
+  };
+  img.src = url;
+}
+
+// ============================================================
+//  TOGGLE & SLIDER CONTROLS
+// ============================================================
+document.querySelectorAll('.toggle-sw').forEach(sw => {
+  sw.addEventListener('click', () => {
+    sw.classList.toggle('on');
+    state[sw.dataset.key] = sw.classList.contains('on');
+  });
+});
+
+const colorCountInput = document.getElementById('colorCount');
+const colorCountVal   = document.getElementById('colorCountVal');
+colorCountInput.addEventListener('input', () => {
+  const v = +colorCountInput.value;
+  state.colorCount = v;
+  colorCountVal.textContent = v;
+  const pct = ((v - 2) / 6 * 100).toFixed(0);
+  colorCountInput.style.setProperty('--pct', pct + '%');
+});
+
+const bgTolInput  = document.getElementById('bgTolerance');
+const bgTolVal    = document.getElementById('toleranceVal');
+bgTolInput.addEventListener('input', () => {
+  const v = +bgTolInput.value;
+  state.bgTolerance = v;
+  bgTolVal.textContent = v;
+  const pct = ((v - 5) / 75 * 100).toFixed(0);
+  bgTolInput.style.setProperty('--pct', pct + '%');
+});
+
+// ============================================================
+//  BEFORE / AFTER SLIDER
+// ============================================================
+let draggingBA = false;
+baContainer.addEventListener('mousedown', startDragBA);
+baContainer.addEventListener('touchstart', e => { e.preventDefault(); startDragBA(e.touches[0]); }, {passive:false});
+document.addEventListener('mousemove', e => { if(draggingBA) moveBA(e.clientX); });
+document.addEventListener('touchmove', e => { if(draggingBA) moveBA(e.touches[0].clientX); }, {passive:false});
+document.addEventListener('mouseup', () => { draggingBA = false; });
+document.addEventListener('touchend', () => { draggingBA = false; });
+
+function startDragBA(e) {
+  draggingBA = true;
+  moveBA(e.clientX);
+}
+
+function moveBA(clientX) {
+  const rect = baContainer.getBoundingClientRect();
+  let pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+  const pctR = ((1 - pct) * 100).toFixed(1);
+  const pctL = (pct * 100).toFixed(1);
+  canvasAfter.style.clipPath = `inset(0 ${pctR}% 0 0)`;
+  baDivider.style.left = pctL + '%';
+  baHandle.style.left = pctL + '%';
+}
+
+// ============================================================
+//  PROCESAMIENTO PRINCIPAL
+// ============================================================
+btnProcess.addEventListener('click', processImage);
+
+async function processImage() {
+  if(!state.originalImage) return;
+  btnProcess.disabled = true;
+  procOverlay.classList.add('active');
+  progressWrap.style.display = 'block';
+  setProgress(0);
+  setStatus('Preparando imagen...', false);
+
+  await sleep(30);
+
+  const img = state.originalImage;
+  const maxDim = 800;
+  const scale  = Math.min(1, maxDim / Math.max(img.width, img.height));
+  const W = Math.round(img.width * scale);
+  const H = Math.round(img.height * scale);
+
+  workCanvas.width  = W;
+  workCanvas.height = H;
+  ctxWork.drawImage(img, 0, 0, W, H);
+
+  let imgData = ctxWork.getImageData(0, 0, W, H);
+
+  setProgress(10);
+  setStatus('Eliminando fondo...', false);
+  await sleep(20);
+
+  // 1. Remove background
+  if(state.printMode) {
+    imgData = removeBackground(imgData, state.bgTolerance);
+  }
+
+  setProgress(30);
+  setStatus('Reduciendo colores...', false);
+  await sleep(20);
+
+  // 2. Color reduction
+  const palette = kMeansReduce(imgData, state.colorCount);
+  imgData = applyPalette(imgData, palette);
+
+  setProgress(55);
+  setStatus('Suavizando bordes...', false);
+  await sleep(20);
+
+  // 3. Edge smoothing
+  const blurPasses = state.extraClean ? 2 : 1;
+  for(let i = 0; i < blurPasses; i++) {
+    imgData = smoothAlphaEdges(imgData);
+  }
+
+  setProgress(70);
+
+  // 4. Thicken lines
+  if(state.thickenLines) {
+    setStatus('Engrosando líneas...', false);
+    await sleep(20);
+    imgData = dilateAlpha(imgData, 1);
+  }
+
+  setProgress(82);
+
+  // 5. Vintage fade
+  if(state.vintageFade) {
+    setStatus('Aplicando efecto vintage...', false);
+    await sleep(20);
+    imgData = applyVintage(imgData);
+  }
+
+  setProgress(92);
+  setStatus('Renderizando preview...', false);
+  await sleep(20);
+
+  state.processedImageData = imgData;
+  state.hasResult = true;
+
+  // Draw after canvas
+  canvasAfter.width  = W;
+  canvasAfter.height = H;
+  canvasBefore.width = W;
+  canvasBefore.height = H;
+  ctxBefore.drawImage(img, 0, 0, W, H);
+
+  const ctxAf = canvasAfter.getContext('2d');
+  ctxAf.putImageData(imgData, 0, 0);
+
+  // Palette swatches
+  renderPalette(palette);
+
+  // Shirt previews
+  renderShirts(imgData);
+
+  setProgress(100);
+  btnDlPng.disabled = false;
+  btnDlSvg.disabled = false;
+  btnProcess.disabled = false;
+  procOverlay.classList.remove('active');
+
+  // Reset BA slider
+  canvasAfter.style.clipPath = 'inset(0 50% 0 0)';
+  baDivider.style.left = '50%';
+  baHandle.style.left = '50%';
+
+  setStatus(`✓ Listo. Paleta: ${palette.length} colores | ${W}×${H}px`, false);
+
+  await sleep(400);
+  progressWrap.style.display = 'none';
+}
+
+// ============================================================
+//  ELIMINAR FONDO — BFS flood fill desde esquinas
+// ============================================================
+function removeBackground(imgData, tolerance) {
+  const { data, width, height } = imgData;
+  const visited = new Uint8Array(width * height);
+
+  // Sample background color from corners
+  function px(x, y) {
+    const i = (y * width + x) * 4;
+    return [data[i], data[i+1], data[i+2]];
+  }
+  function colorDist(a, b) {
+    return Math.abs(a[0]-b[0]) + Math.abs(a[1]-b[1]) + Math.abs(a[2]-b[2]);
+  }
+
+  const corners = [px(0,0), px(width-1,0), px(0,height-1), px(width-1,height-1)];
+  const bg = corners.reduce((acc, c) => [acc[0]+c[0]/4, acc[1]+c[1]/4, acc[2]+c[2]/4], [0,0,0]);
+
+  // Stack-based DFS for performance
+  const stack = [];
+  const push = (x, y) => {
+    const idx = y * width + x;
+    if(x >= 0 && x < width && y >= 0 && y < height && !visited[idx]) {
+      visited[idx] = 1;
+      stack.push(x, y);
+    }
+  };
+  push(0, 0); push(width-1, 0); push(0, height-1); push(width-1, height-1);
+
+  while(stack.length > 0) {
+    const y = stack.pop();
+    const x = stack.pop();
+    const i = (y * width + x) * 4;
+    const c = [data[i], data[i+1], data[i+2]];
+    if(data[i+3] < 10 || colorDist(c, bg) <= tolerance) {
+      data[i+3] = 0;
+      push(x-1, y); push(x+1, y);
+      push(x, y-1); push(x, y+1);
+    }
+  }
+
+  // Second pass: also remove near-white if bg is white
+  const isWhiteBg = bg[0] > 200 && bg[1] > 200 && bg[2] > 200;
+  if(isWhiteBg) {
+    for(let i = 0; i < data.length; i += 4) {
+      if(data[i+3] > 0) {
+        const lum = 0.299*data[i] + 0.587*data[i+1] + 0.114*data[i+2];
+        if(lum > 240) data[i+3] = Math.max(0, data[i+3] - 180);
+      }
+    }
+  }
+
+  return imgData;
+}
+
+// ============================================================
+//  K-MEANS COLOR REDUCTION
+// ============================================================
+function kMeansReduce(imgData, k) {
+  const { data, width, height } = imgData;
+  const samples = [];
+
+  // Sample opaque pixels (every 3rd)
+  for(let i = 0; i < data.length; i += 12) {
+    if(data[i+3] > 128) samples.push([data[i], data[i+1], data[i+2]]);
+  }
+
+  if(samples.length < k) return samples.length > 0 ? samples : [[0,0,0]];
+
+  // K-means++ initialization
+  let centroids = [samples[Math.floor(Math.random() * samples.length)]];
+  for(let c = 1; c < k; c++) {
+    const dists = samples.map(s => {
+      let min = Infinity;
+      for(const cent of centroids) {
+        const d = colorDistSq(s, cent);
+        if(d < min) min = d;
+      }
+      return min;
+    });
+    const total = dists.reduce((a,b) => a+b, 0);
+    let r = Math.random() * total, idx = 0;
+    for(let i = 0; i < dists.length; i++) { r -= dists[i]; if(r <= 0){ idx = i; break; } }
+    centroids.push(samples[idx]);
+  }
+
+  // Iterate 8 rounds
+  for(let iter = 0; iter < 8; iter++) {
+    const clusters = Array.from({length: k}, () => ({sum:[0,0,0], count:0}));
+    for(const s of samples) {
+      let best = 0, bestD = Infinity;
+      for(let c = 0; c < k; c++) {
+        const d = colorDistSq(s, centroids[c]);
+        if(d < bestD){ bestD = d; best = c; }
+      }
+      clusters[best].sum[0] += s[0];
+      clusters[best].sum[1] += s[1];
+      clusters[best].sum[2] += s[2];
+      clusters[best].count++;
+    }
+    centroids = clusters.map((cl, i) =>
+      cl.count > 0 ? [cl.sum[0]/cl.count, cl.sum[1]/cl.count, cl.sum[2]/cl.count] : centroids[i]
+    );
+  }
+
+  return centroids.filter((c, i, arr) => {
+    // Remove duplicate / very similar centroids
+    for(let j = 0; j < i; j++) { if(colorDistSq(c, arr[j]) < 400) return false; }
+    return true;
+  });
+}
+
+function applyPalette(imgData, palette) {
+  const { data } = imgData;
+  for(let i = 0; i < data.length; i += 4) {
+    if(data[i+3] < 128) { data[i+3] = 0; continue; }
+    let best = 0, bestD = Infinity;
+    const px = [data[i], data[i+1], data[i+2]];
+    for(let c = 0; c < palette.length; c++) {
+      const d = colorDistSq(px, palette[c]);
+      if(d < bestD){ bestD = d; best = c; }
+    }
+    data[i]   = Math.round(palette[best][0]);
+    data[i+1] = Math.round(palette[best][1]);
+    data[i+2] = Math.round(palette[best][2]);
+    data[i+3] = 255;
+  }
+  return imgData;
+}
+
+function colorDistSq(a, b) {
+  return (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2;
+}
+
+// ============================================================
+//  SUAVIZADO DE BORDES — Blur en canal alpha + umbral
+// ============================================================
+function smoothAlphaEdges(imgData) {
+  const { data, width, height } = imgData;
+  const alpha = new Float32Array(width * height);
+  for(let i = 0; i < data.length; i += 4) alpha[i/4] = data[i+3] / 255;
+
+  // 3x3 box blur on alpha
+  const blurred = new Float32Array(width * height);
+  for(let y = 1; y < height-1; y++) {
+    for(let x = 1; x < width-1; x++) {
+      let s = 0;
+      for(let dy = -1; dy <= 1; dy++)
+        for(let dx = -1; dx <= 1; dx++)
+          s += alpha[(y+dy)*width + (x+dx)];
+      blurred[y*width+x] = s / 9;
+    }
+  }
+  // Edge rows/cols copy
+  for(let x = 0; x < width; x++) { blurred[x] = alpha[x]; blurred[(height-1)*width+x] = alpha[(height-1)*width+x]; }
+  for(let y = 0; y < height; y++) { blurred[y*width] = alpha[y*width]; blurred[y*width+width-1] = alpha[y*width+width-1]; }
+
+  // Apply: threshold to keep crisp
+  for(let i = 0; i < data.length; i += 4) {
+    const v = blurred[i/4];
+    data[i+3] = v > 0.5 ? 255 : 0;
+  }
+  return imgData;
+}
+
+// ============================================================
+//  ENGROSADO DE LÍNEAS — Dilatación morfológica
+// ============================================================
+function dilateAlpha(imgData, radius) {
+  const { data, width, height } = imgData;
+  const original = new Uint8Array(data.length);
+  original.set(data);
+
+  for(let y = radius; y < height-radius; y++) {
+    for(let x = radius; x < width-radius; x++) {
+      const i = (y*width+x)*4;
+      if(original[i+3] === 0) {
+        // Check if any neighbor in radius has alpha
+        outer: for(let dy = -radius; dy <= radius; dy++) {
+          for(let dx = -radius; dx <= radius; dx++) {
+            const ni = ((y+dy)*width+(x+dx))*4;
+            if(original[ni+3] > 128) {
+              data[i]   = original[ni];
+              data[i+1] = original[ni+1];
+              data[i+2] = original[ni+2];
+              data[i+3] = 255;
+              break outer;
+            }
+          }
+        }
+      }
+    }
+  }
+  return imgData;
+}
+
+// ============================================================
+//  EFECTO VINTAGE
+// ============================================================
+function applyVintage(imgData) {
+  const { data } = imgData;
+  for(let i = 0; i < data.length; i += 4) {
+    if(data[i+3] === 0) continue;
+    // Desaturate 40%
+    const lum = 0.299*data[i] + 0.587*data[i+1] + 0.114*data[i+2];
+    data[i]   = Math.round(data[i] * 0.6 + lum * 0.4 + 8);
+    data[i+1] = Math.round(data[i+1] * 0.6 + lum * 0.4 - 2);
+    data[i+2] = Math.round(data[i+2] * 0.6 + lum * 0.4 - 12);
+    // Clamp
+    data[i]   = Math.max(0, Math.min(255, data[i]));
+    data[i+1] = Math.max(0, Math.min(255, data[i+1]));
+    data[i+2] = Math.max(0, Math.min(255, data[i+2]));
+  }
+  return imgData;
+}
+
+// ============================================================
+//  SHIRT PREVIEW
+// ============================================================
+function renderShirts(imgData) {
+  const colors = { white: '#FFFFFF', black: '#1A1A1A', gray: '#888888' };
+  Object.entries(shirtCanvases).forEach(([key, canvas]) => {
+    const dpr = window.devicePixelRatio || 1;
+    const size = canvas.clientWidth || 200;
+    canvas.width  = size * dpr;
+    canvas.height = size * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    drawShirt(ctx, size, size, colors[key], imgData);
+  });
+}
+
+function drawShirt(ctx, W, H, shirtColor, imgData) {
+  ctx.clearRect(0, 0, W, H);
+  const cx = W/2, cy = H/2;
+  const tw = W * 0.75, th = H * 0.85;
+  const tx = (W - tw) / 2, ty = (H - th) / 2 + H*0.04;
+
+  // Draw t-shirt shape
+  ctx.save();
+  ctx.fillStyle = shirtColor;
+  ctx.strokeStyle = shirtColor === '#FFFFFF' ? '#DDDDDD' : 'transparent';
+  ctx.lineWidth = 1;
+
+  // T-shirt path
+  ctx.beginPath();
+  const sl = tx, sr = tx+tw, st = ty, sb = ty+th;
+  const collarW = tw*0.28, collarD = th*0.09;
+  const sleeveH = th*0.32, sleeveW = tw*0.22;
+
+  ctx.moveTo(sl + tw*0.15, st);
+  // Left sleeve
+  ctx.lineTo(sl - sleeveW*0.3, st + sleeveH*0.15);
+  ctx.lineTo(sl, st + sleeveH);
+  ctx.lineTo(sl + sleeveW*0.85, st + sleeveH*0.62);
+  // Body left
+  ctx.lineTo(sl + sleeveW*0.85, sb);
+  ctx.lineTo(sr - sleeveW*0.85, sb);
+  // Body right
+  ctx.lineTo(sr - sleeveW*0.85, st + sleeveH*0.62);
+  ctx.lineTo(sr, st + sleeveH);
+  ctx.lineTo(sr + sleeveW*0.3, st + sleeveH*0.15);
+  // Right neck
+  ctx.lineTo(sr - tw*0.15, st);
+  // Collar curve
+  ctx.bezierCurveTo(sr - tw*0.15 - collarW*0.3, st + collarD*1.2,
+                    sl + tw*0.15 + collarW*0.3, st + collarD*1.2,
+                    sl + tw*0.15, st);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Design overlay
+  if(imgData) {
+    // Create temp canvas for the design
+    const tmpC = document.createElement('canvas');
+    tmpC.width  = imgData.width;
+    tmpC.height = imgData.height;
+    const tmpCtx = tmpC.getContext('2d');
+    tmpCtx.putImageData(imgData, 0, 0);
+
+    // Place design centered on shirt chest
+    const designMaxW = tw * 0.55, designMaxH = th * 0.40;
+    const dw = imgData.width, dh = imgData.height;
+    const dscale = Math.min(designMaxW/dw, designMaxH/dh);
+    const drw = dw * dscale, drh = dh * dscale;
+    const drx = cx - drw/2, dry = ty + th*0.2;
+
+    // Blend mode for black shirt
+    if(shirtColor === '#1A1A1A') {
+      ctx.globalCompositeOperation = 'screen';
+    }
+    ctx.drawImage(tmpC, drx, dry, drw, drh);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+}
+
+// ============================================================
+//  RENDER PALETTE
+// ============================================================
+function renderPalette(palette) {
+  paletteRow.innerHTML = '';
+  palette.forEach(c => {
+    const s = document.createElement('div');
+    s.className = 'palette-swatch';
+    s.style.background = `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
+    s.title = `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
+    paletteRow.appendChild(s);
+  });
+}
+
+// ============================================================
+//  DESCARGAR PNG
+// ============================================================
+btnDlPng.addEventListener('click', () => {
+  if(!state.processedImageData) return;
+  const tmp = document.createElement('canvas');
+  tmp.width  = state.processedImageData.width;
+  tmp.height = state.processedImageData.height;
+  tmp.getContext('2d').putImageData(state.processedImageData, 0, 0);
+  const a = document.createElement('a');
+  a.href = tmp.toDataURL('image/png');
+  a.download = 'print-ready-diseño.png';
+  a.click();
+});
+
+// ============================================================
+//  DESCARGAR SVG (con imagen embebida + contorno vectorial)
+// ============================================================
+btnDlSvg.addEventListener('click', () => {
+  if(!state.processedImageData) return;
+  const id = state.processedImageData;
+  const W = id.width, H = id.height;
+
+  // Create PNG dataURL for embedding
+  const tmp = document.createElement('canvas');
+  tmp.width = W; tmp.height = H;
+  tmp.getContext('2d').putImageData(id, 0, 0);
+  const pngB64 = tmp.toDataURL('image/png');
+
+  // Trace outline with marching squares
+  const outlinePaths = traceOutline(id);
+
+  const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <title>Print Ready Design</title>
+  <desc>Generado por Print Ready Cleaner — Estampado Profesional</desc>
+  <defs>
+    <clipPath id="designClip">
+      <path d="${outlinePaths}"/>
+    </clipPath>
+  </defs>
+  <image href="${pngB64}" x="0" y="0" width="${W}" height="${H}" clip-path="url(#designClip)"/>
+</svg>`;
+
+  const blob = new Blob([svgContent], {type:'image/svg+xml'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'print-ready-diseño.svg';
+  a.click();
+});
+
+// ============================================================
+//  MARCHING SQUARES — Trazado de contorno SVG
+// ============================================================
+function traceOutline(imgData) {
+  const { data, width, height } = imgData;
+  const grid = new Uint8Array(width * height);
+  for(let i = 0; i < data.length; i += 4) grid[i/4] = data[i+3] > 128 ? 1 : 0;
+
+  const paths = [];
+  const visited = new Uint8Array(width * height);
+
+  // Find contours using simple boundary tracing
+  for(let y = 0; y < height-1; y++) {
+    for(let x = 0; x < width-1; x++) {
+      if(grid[y*width+x] && !visited[y*width+x]) {
+        // Check if boundary pixel
+        const isBoundary = (
+          (x === 0 || !grid[y*width+x-1]) ||
+          (x === width-1 || !grid[y*width+x+1]) ||
+          (y === 0 || !grid[(y-1)*width+x]) ||
+          (y === height-1 || !grid[(y+1)*width+x])
+        );
+        if(isBoundary) {
+          const path = traceBoundary(grid, visited, x, y, width, height);
+          if(path.length > 8) paths.push(path);
+        }
+      }
+    }
+  }
+
+  // Simplify: just create bounding rectangles per connected region for SVG clip
+  // For a real SVG outline, generate the path from traced boundary
+  if(paths.length === 0) {
+    // Fallback: bounding box
+    let minX=width,minY=height,maxX=0,maxY=0;
+    for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
+      if(grid[y*width+x]) { minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y); }
+    }
+    return `M${minX},${minY}H${maxX}V${maxY}H${minX}Z`;
+  }
+
+  return paths.join(' ');
+}
+
+function traceBoundary(grid, visited, startX, startY, width, height) {
+  const pts = [];
+  let x = startX, y = startY;
+  const maxSteps = 4000;
+  let steps = 0;
+
+  // Moore neighborhood tracing
+  const dx = [1,1,0,-1,-1,-1,0,1];
+  const dy = [0,1,1,1,0,-1,-1,-1];
+  let dir = 7;
+
+  do {
+    visited[y*width+x] = 1;
+    pts.push(x, y);
+    // Find next boundary pixel
+    let found = false;
+    for(let i = 0; i < 8; i++) {
+      const nd = (dir + i) % 8;
+      const nx = x + dx[nd], ny = y + dy[nd];
+      if(nx >= 0 && nx < width && ny >= 0 && ny < height && grid[ny*width+nx]) {
+        dir = (nd + 5) % 8; // backtrack direction
+        x = nx; y = ny;
+        found = true;
+        break;
+      }
+    }
+    if(!found) break;
+    steps++;
+  } while((x !== startX || y !== startY) && steps < maxSteps);
+
+  if(pts.length < 4) return '';
+
+  // Simplify points using Ramer-Douglas-Peucker (ε=1.5)
+  const simplified = rdp(pts, 1.5);
+  if(simplified.length < 4) return '';
+
+  let d = `M${simplified[0]},${simplified[1]}`;
+  for(let i = 2; i < simplified.length; i += 2) d += `L${simplified[i]},${simplified[i+1]}`;
+  d += 'Z';
+  return d;
+}
+
+function rdp(pts, eps) {
+  if(pts.length <= 4) return pts;
+  const result = [];
+  rdpRecurse(pts, 0, pts.length/2 - 1, eps, result);
+  return result.flatMap(i => [pts[i*2], pts[i*2+1]]);
+}
+
+function rdpRecurse(pts, start, end, eps, result) {
+  if(end <= start) { result.push(start); return; }
+  const x0 = pts[start*2], y0 = pts[start*2+1];
+  const x1 = pts[end*2], y1 = pts[end*2+1];
+  let maxD = 0, maxI = start;
+
+  for(let i = start+1; i < end; i++) {
+    const px = pts[i*2], py = pts[i*2+1];
+    const d = pointLineDistance(px, py, x0, y0, x1, y1);
+    if(d > maxD) { maxD = d; maxI = i; }
+  }
+
+  if(maxD > eps) {
+    rdpRecurse(pts, start, maxI, eps, result);
+    rdpRecurse(pts, maxI, end, eps, result);
+  } else {
+    result.push(start, end);
+  }
+}
+
+function pointLineDistance(px, py, x0, y0, x1, y1) {
+  const dx = x1-x0, dy = y1-y0;
+  if(dx === 0 && dy === 0) return Math.hypot(px-x0, py-y0);
+  return Math.abs(dy*px - dx*py + x1*y0 - y1*x0) / Math.hypot(dx, dy);
+}
+
+// ============================================================
+//  HELPERS
+// ============================================================
+function setStatus(msg, isErr) {
+  statusBar.textContent = msg;
+  statusBar.style.display = 'block';
+  statusBar.className = 'status-bar' + (isErr ? ' err' : '');
+}
+
+function setProgress(pct) {
+  progressBar.style.width = pct + '%';
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ============================================================
+//  INIT — draw shirt silhouettes
+// ============================================================
+window.addEventListener('load', () => {
+  renderShirts(null);
+});
+
+window.addEventListener('resize', () => {
+  if(state.hasResult) renderShirts(state.processedImageData);
+  else renderShirts(null);
+});
+</script>
+</body>
+</html>
